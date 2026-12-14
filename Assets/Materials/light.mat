@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Highlight
+  m_Name: light
   m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -71,7 +71,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 1
     - _GlossyReflections: 1
-    - _Metallic: 0
+    - _Metallic: 0.4
     - _Mode: 3
     - _OcclusionStrength: 1
     - _Parallax: 0.02
@@ -81,6 +81,6 @@ Material:
     - _UVSec: 0
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 0.7607843, g: 0.9098039, b: 0.76610196, a: 0}
-    - _EmissionColor: {r: 0.18631409, g: 0.2912876, b: 0.1949933, a: 1}
+    - _Color: {r: 0.98490566, g: 0.21605244, b: 0.19883934, a: 0.76862746}
+    - _EmissionColor: {r: 0.014732026, g: 0.009565408, b: 0.009555907, a: 1}
   m_BuildTextureStacks: []
