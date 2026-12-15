@@ -92,7 +92,7 @@ public class MorsePanelScript : MonoBehaviour
             if (lastCode == "")
                 morseText.text = "Enter Command";
             else
-                morseText.text = CommandName(lastCode) + "\nTransmit to repeat";
+                morseText.text = CommandName(lastCode) + " - facing " + Facing() + "\nTransmit to repeat";
             return;
         }
 
@@ -120,5 +120,13 @@ public class MorsePanelScript : MonoBehaviour
             case "...": return "Scan";
             default: return "";
         }
+    }
+
+    // Compass letter for the way the drone faces 
+    private string Facing()
+    {
+        int quarter = Mathf.RoundToInt(drone.transform.eulerAngles.y / 90f) % 4;
+        string[] letters = { "N", "E", "S", "W" };
+        return letters[quarter];
     }
 }

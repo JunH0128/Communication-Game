@@ -44,6 +44,8 @@ namespace Ilumisoft.RadarSystem
         /// </summary>
         public GameObject Player;
 
+        public GameObject HeadingTarget; // Drone - its radar icon turns to show which way it faces
+
         public void RevealScan()
         {
             StartCoroutine(RevealScanRoutine());
@@ -124,9 +126,9 @@ namespace Ilumisoft.RadarSystem
                         var rectTransform = icon.GetComponent<RectTransform>();
                         rectTransform.anchoredPosition = iconLocation;
 
-                        if (locatable.gameObject == Player)
+                        if (locatable.gameObject == HeadingTarget) // Turn the drone icon to its heading
                         {
-                            rectTransform.localEulerAngles = new Vector3(0f, 0f, -Player.transform.eulerAngles.y);
+                            rectTransform.localEulerAngles = new Vector3(0f, 0f, -HeadingTarget.transform.eulerAngles.y);
 
 
                         }
