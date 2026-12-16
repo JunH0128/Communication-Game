@@ -3,7 +3,6 @@ using UnityEngine;
 public class ToolInteraction : MonoBehaviour
 {
     public GameObject grabIMG;
-    public GameObject grabbedIMG;
     public Transform hand;
     public AudioSource grab;
 
@@ -14,6 +13,7 @@ public class ToolInteraction : MonoBehaviour
 
     private GameObject curObject;
     private Rigidbody curBody;
+    public GameObject HeldObject => curObject;
 
     // Update is called once per frame
     void Update()
@@ -34,7 +34,6 @@ public class ToolInteraction : MonoBehaviour
         if (curObject != null)
         {
             grabIMG.SetActive(false);
-            grabbedIMG.SetActive(true);
 
             if (Physics.Raycast(transform.position, transform.forward, out hitInfo, 5f))
             {
@@ -55,12 +54,10 @@ public class ToolInteraction : MonoBehaviour
         else if (hovering)
         {
             grabIMG.SetActive(true);
-            grabbedIMG.SetActive(false);
         }
         else
         {
             grabIMG.SetActive(false);
-            grabbedIMG.SetActive(false);
         }
 
         // on mouse click, either pickup or drop an item
@@ -80,10 +77,10 @@ public class ToolInteraction : MonoBehaviour
                 {
                     PlaceItem();
                 }
-                else
+                /*else
                 {
                     DropItem();
-                }  
+                }  */
             }
         }
     }
