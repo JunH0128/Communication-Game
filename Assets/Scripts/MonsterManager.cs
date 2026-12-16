@@ -219,6 +219,13 @@ public class MonsterManager : MonoBehaviour
 
         currentState = MonsterState.GivingUp;
         StopMonsterSounds();
+
+        if (encounterCoroutine != null)
+        {
+            StopCoroutine(encounterCoroutine);
+        }
+
+        encounterCoroutine = StartCoroutine(RestartAfterDoorFixed());
     }
 
     public void TriggerBreakIn()
@@ -279,5 +286,14 @@ public class MonsterManager : MonoBehaviour
         }
 
         StopMonsterSounds();
+    }
+
+    private IEnumerator RestartAfterDoorFixed()
+    {
+        PlaySound(monsterEnd);
+
+        yield return new WaitForSeconds(restartDelay);
+
+        encounterCoroutine = StartCoroutine(RunEncounterLoop());
     }
 }
