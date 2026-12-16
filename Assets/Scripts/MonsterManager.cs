@@ -39,6 +39,8 @@ public class MonsterManager : MonoBehaviour
 
     [Header("Events")]
     [SerializeField] private UnityEvent onMonsterBreakIn;
+    [SerializeField] private UnityEvent onMonsterBanging;
+    [SerializeField] private UnityEvent onMonsterHeavyBanging;
 
     private MonsterState currentState;
     private Coroutine encounterCoroutine;
@@ -111,6 +113,7 @@ public class MonsterManager : MonoBehaviour
             }
 
             currentState = MonsterState.Banging;
+            onMonsterBanging?.Invoke();
 
             yield return RunBangingPhase();
 
@@ -127,6 +130,7 @@ public class MonsterManager : MonoBehaviour
             }
 
             currentState = MonsterState.HeavyBanging;
+            onMonsterHeavyBanging?.Invoke();
 
             yield return RunHeavyBangingPhase();
 
