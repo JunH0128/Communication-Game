@@ -1,7 +1,8 @@
 
 using UnityEngine;
 
-public class DoorManager : MonoBehaviour
+// Door models + sparks (was DoorManager on ronthings; renamed so it doesn't clash with the door-fixing DoorManager)
+public class DoorVisuals : MonoBehaviour
 {
     [Header("Door Models")]
     [SerializeField] private GameObject normalDoor;

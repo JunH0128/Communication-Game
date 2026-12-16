@@ -44,7 +44,10 @@ public class MonsterManager : MonoBehaviour
 
     private MonsterState currentState;
     private Coroutine encounterCoroutine;
+    private int heavyHitCount;
+    public bool IsHeavyBanging => currentState == MonsterState.HeavyBanging;
 
+    public int HeavyHitCount => heavyHitCount;
     private void Start()
     {
         encounterCoroutine = StartCoroutine(RunEncounterLoop());
@@ -71,8 +74,14 @@ public class MonsterManager : MonoBehaviour
 
         if (Input.GetKeyDown(debugHeavyHitKey))
         {
-            Debug.Log("Debug heavy hit triggered.");
-            PlaySound(heavyHitting);
+            currentState = MonsterState.HeavyBanging;
+
+            if (encounterCoroutine != null)
+            {
+                StopCoroutine(encounterCoroutine);
+            }
+
+            encounterCoroutine = StartCoroutine(RunHeavyBangingPhase());
         }
 
         if (Input.GetKeyDown(debugMonsterEndKey))
@@ -195,9 +204,19 @@ public class MonsterManager : MonoBehaviour
 
     private IEnumerator RunHeavyBangingPhase()
     {
+        heavyHitCount = 0;
+        PlaySound(bgGrowling);
+
         while (currentState == MonsterState.HeavyBanging)
         {
             PlaySound(heavyHitting);
+            heavyHitCount++;
+
+            if (heavyHitCount >= 4)
+            {
+                TriggerBreakIn();
+                yield break;
+            }
 
             yield return new WaitForSeconds(heavyHitInterval);
         }
@@ -223,6 +242,13 @@ public class MonsterManager : MonoBehaviour
 
         currentState = MonsterState.GivingUp;
         StopMonsterSounds();
+
+        if (encounterCoroutine != null)
+        {
+            StopCoroutine(encounterCoroutine);
+        }
+
+        encounterCoroutine = StartCoroutine(RestartAfterDoorFixed());
     }
 
     public void TriggerBreakIn()
@@ -283,5 +309,14 @@ public class MonsterManager : MonoBehaviour
         }
 
         StopMonsterSounds();
+    }
+
+    private IEnumerator RestartAfterDoorFixed()
+    {
+        PlaySound(monsterEnd);
+
+        yield return new WaitForSeconds(restartDelay);
+
+        encounterCoroutine = StartCoroutine(RunEncounterLoop());
     }
 }
