@@ -15,7 +15,9 @@ namespace Ilumisoft.RadarSystem
         readonly Dictionary<LocatableComponent, LocatableIconComponent> locatableIconDictionary = new();
 
         [SerializeField] private bool scanActive = false;
-        [SerializeField] private float scanRevealDuration = 2.0f;
+        [SerializeField] private float scanRevealDuration = 5.0f;
+        [SerializeField] private float scanFadeDuration = 3.0f;
+        private float scanStartTime = -999f;
 
         [SerializeField]
         [Tooltip("The container icons will be added to")]
@@ -44,20 +46,18 @@ namespace Ilumisoft.RadarSystem
         /// </summary>
         public GameObject Player;
 
-        public GameObject HeadingTarget; // Drone - its radar icon turns to show which way it faces
+        public GameObject HeadingTarget;
 
         public void RevealScan()
         {
-            StartCoroutine(RevealScanRoutine());
+            scanStartTime = Time.time;
         }
 
-        private IEnumerator RevealScanRoutine()
+        private float ScanAlpha()
         {
-            scanActive = true;
-
-            yield return new WaitForSeconds(scanRevealDuration);
-
-            scanActive = false;
+            float t = Time.time - scanStartTime;
+            if (t <= scanRevealDuration) return 1f;
+            return Mathf.Clamp01(1f - (t - scanRevealDuration) / Mathf.Max(0.01f, scanFadeDuration));
         }
 
         private void OnEnable()
@@ -117,6 +117,9 @@ namespace Ilumisoft.RadarSystem
         /// </summary>
        private void UpdateLocatableIcons()
         {
+            float scanAlpha = ScanAlpha();
+            scanActive = scanAlpha > 0f;
+
             foreach (var locatable in locatableIconDictionary.Keys)
             {
                 if (locatableIconDictionary.TryGetValue(locatable, out var icon))
@@ -126,30 +129,23 @@ namespace Ilumisoft.RadarSystem
                         var rectTransform = icon.GetComponent<RectTransform>();
                         rectTransform.anchoredPosition = iconLocation;
 
-                        if (locatable.gameObject == HeadingTarget) // Turn the drone icon to its heading
+                        if (locatable.gameObject == HeadingTarget)
                         {
                             rectTransform.localEulerAngles = new Vector3(0f, 0f, -HeadingTarget.transform.eulerAngles.y);
 
 
                         }
 
-                        bool shouldBeVisible = scanActive;
+                        float alpha = scanAlpha;
 
-                        if (locatable is Locatable radarLocatable)
+                        if (locatable is Locatable radarLocatable && radarLocatable.Visibility == RadarVisibility.AlwaysVisible)
                         {
-                            switch (radarLocatable.Visibility)
-                            {
-                                case RadarVisibility.AlwaysVisible:
-                                    shouldBeVisible = true;
-                                    break;
-
-                                case RadarVisibility.ScanOnly:
-                                    shouldBeVisible = scanActive;
-                                    break;
-                            }
+                            alpha = 1f;
                         }
 
-                        icon.SetVisible(shouldBeVisible);
+                        var group = icon.GetComponent<CanvasGroup>();
+                        if (group != null) group.alpha = alpha;
+                        else icon.SetVisible(alpha > 0f);
                     }
                     else
                     {
