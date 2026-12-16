@@ -5744,9 +5744,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2295892381d49f146895b1ae208643b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  normalDoor: {fileID: 1865523153}
-  damagedDoor: {fileID: 761834877}
-  brokenDoor: {fileID: 761834877}
+  normalDoor: {fileID: 8757042445380604350}
+  damagedDoor: {fileID: 258951377}
+  brokenDoor: {fileID: 258951377}
   electricSparks: {fileID: 1943964798}
   electricSparks2: {fileID: 1426758734}
 --- !u!4 &635100240
@@ -6255,7 +6255,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   grabIMG: {fileID: 533661955}
-  grabbedIMG: {fileID: 0}
   hand: {fileID: 285532846}
   grab: {fileID: 506284677}
   highlight1: {fileID: 1307688683}
@@ -6367,11 +6366,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 742551350}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &761834877 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: aee9a2599981ede4ba2eb0930799fd45, type: 3}
-  m_PrefabInstance: {fileID: 1744586745}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &774651552
 GameObject:
   m_ObjectHideFlags: 0
@@ -20235,11 +20229,6 @@ MonoBehaviour:
   maxIntegrity: 3
   integrityText: {fileID: 2115705970}
   signalLostText: {fileID: 1544484241}
---- !u!1 &1865523153 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -466329591000292508, guid: 6e29fde1933736f4bbee66b7d13a07ff, type: 3}
-  m_PrefabInstance: {fileID: 599880410}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1899705553
 GameObject:
   m_ObjectHideFlags: 0
@@ -31886,7 +31875,6 @@ SceneRoots:
   - {fileID: 1541093703}
   - {fileID: 892200221}
   - {fileID: 521152452}
-  - {fileID: 1744586745}
   - {fileID: 1943964799}
   - {fileID: 1426758735}
   - {fileID: 635100240}
