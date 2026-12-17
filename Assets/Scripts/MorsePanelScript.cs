@@ -5,6 +5,8 @@ public class MorsePanelScript : MonoBehaviour
 {
     [SerializeField] private TMP_Text morseText;
     [SerializeField] private DroneController drone;
+    [SerializeField] private AudioSource panelAudio;
+    [SerializeField] private AudioClip errorSound;
 
     private string morseCode = "";
     private string lastCode = ""; // Last command that worked
@@ -52,6 +54,7 @@ public class MorsePanelScript : MonoBehaviour
         if (!RunCommand(morseCode))
         {
             Debug.Log("Unknown Morse Code: " + morseCode);
+            panelAudio.PlayOneShot(errorSound);
             morseText.text = "Unknown Command";
             morseCode = ""; // Clear after transmission
             return;

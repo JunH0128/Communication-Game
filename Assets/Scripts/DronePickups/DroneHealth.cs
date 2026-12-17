@@ -10,6 +10,10 @@ public class DroneHealth : MonoBehaviour
     [SerializeField] private TMP_Text signalLostText;
     [SerializeField] private GameOverScreen gameOverScreen;
 
+    [Header("Hit Feedback")]
+    [SerializeField] private AudioSource explosionSound;
+    [SerializeField] private ScreenShake screenShake;
+
     private int currentIntegrity;
 
     private void Start()
@@ -33,6 +37,15 @@ public class DroneHealth : MonoBehaviour
             currentIntegrity = 0;
         }
 
+        if (explosionSound != null)
+        {
+            explosionSound.Play();
+        }
+
+        if (screenShake != null)
+        {
+            screenShake.Shake();
+        }
 
         UpdateIntegrityUI();
 
