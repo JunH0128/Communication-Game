@@ -383,7 +383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2883,7 +2883,6 @@ MonoBehaviour:
   doorBreaking: {fileID: 586748805}
   screaming: {fileID: 1380552814}
   monster: {fileID: 14661879}
-  doorManager: {fileID: 1473748720}
   jumpscareScreen: {fileID: 255852535}
 --- !u!4 &244919189
 Transform:
@@ -4656,6 +4655,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f1019587ab72cd41aab330758866fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  doorManager: {fileID: 1473748720}
   doorHitting: {fileID: 1030304388}
   heavyHitting: {fileID: 1767048089}
   bgGrowling: {fileID: 562274405}
@@ -4667,7 +4667,7 @@ MonoBehaviour:
   doorHitInterval: 8
   heavyHitInterval: 8
   restartDelay: 60
-  enableDebugHotkeys: 1
+  enableDebugHotkeys: 0
   debugGrowlKey: 103
   debugDoorHitKey: 114
   debugHeavyHitKey: 104
@@ -8372,7 +8372,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1174343167
 Transform:
   m_ObjectHideFlags: 0
@@ -15822,7 +15822,7 @@ MonoBehaviour:
   screwdriver: {fileID: 506284673}
   screwdriverTip: {fileID: 142689799}
   doorFixed: {fileID: 8757042445380604350}
-  doorBreakAnimator: {fileID: 258951383}
+  doorBreakAnimator: {fileID: 8894691112350961113}
   fixingRotation: {x: 0, y: 90, z: 180}
   screwdriverSound: {fileID: 171354263}
   fixedSound: {fileID: 1228507524}
@@ -32161,7 +32161,7 @@ Animator:
   m_GameObject: {fileID: 8757042445380604350}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e7d552745d197674eb06b7dd637d01a0, type: 2}
+  m_Controller: {fileID: 9100000, guid: d94e33e87f9faf441b57dfc06e0232be, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

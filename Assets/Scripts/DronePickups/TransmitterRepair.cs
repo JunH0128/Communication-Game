@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class TransmitterRepair : MonoBehaviour
 {
@@ -11,9 +12,15 @@ public class TransmitterRepair : MonoBehaviour
     [SerializeField] private TMP_Text scrapText;
 
     private int currentScrap = 0;
-    
+    private bool repairCompleted;
+
     public void addScrap(int amount)
     {
+        if (repairCompleted)
+        {
+            return;
+        }
+
         currentScrap += amount;
 
         if (currentScrap > scrapRequired)
@@ -33,8 +40,17 @@ public class TransmitterRepair : MonoBehaviour
 
     private void RepairComplete()
     {
+        repairCompleted = true;
         scrapText.text = "TRANSMITTER ONLINE";
         Debug.Log("Transmitter repaired");
+
+        StartCoroutine(LoadStartScreenAfterDelay());
+    }
+
+    private IEnumerator LoadStartScreenAfterDelay()
+    {
+        yield return new WaitForSeconds(4f);
+        SceneManager.LoadScene("startScreen");
     }
 
     private void UpdateCounter()
@@ -44,5 +60,4 @@ public class TransmitterRepair : MonoBehaviour
             scrapText.text = currentScrap + "/" + scrapRequired;
         }
     }
-
 }

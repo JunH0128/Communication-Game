@@ -13,6 +13,8 @@ public class MonsterManager : MonoBehaviour
         BreakingIn
     }
 
+    [SerializeField] private DoorManager doorManager;
+
     [Header("Audio")]
     [SerializeField] private AudioSource doorHitting;
     [SerializeField] private AudioSource heavyHitting;
@@ -253,6 +255,8 @@ public class MonsterManager : MonoBehaviour
 
     public void TriggerBreakIn()
     {
+        doorManager.PlayDoorBreakAnimation();
+
         Debug.Log("Debug break-in triggered.");
 
         currentState = MonsterState.BreakingIn;
