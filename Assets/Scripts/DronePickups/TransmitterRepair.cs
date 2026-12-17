@@ -10,6 +10,8 @@ public class TransmitterRepair : MonoBehaviour
 
     [Header("UI Elements")]
     [SerializeField] private TMP_Text scrapText;
+    [SerializeField] private AudioSource signalReceived;
+    [SerializeField] private GameOverScreen winScreen;
 
     private int currentScrap = 0;
     private bool repairCompleted;
@@ -42,9 +44,21 @@ public class TransmitterRepair : MonoBehaviour
     {
         repairCompleted = true;
         scrapText.text = "TRANSMITTER ONLINE";
+
+        if (signalReceived != null)
+        {
+            signalReceived.Play();
+        }
         Debug.Log("Transmitter repaired");
 
-        StartCoroutine(LoadStartScreenAfterDelay());
+        if (winScreen != null)
+        {
+            winScreen.Show();
+        }
+        else
+        {
+            StartCoroutine(LoadStartScreenAfterDelay());
+        }
     }
 
     private IEnumerator LoadStartScreenAfterDelay()

@@ -8,6 +8,7 @@ public class DroneHealth : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TMP_Text integrityText;
     [SerializeField] private TMP_Text signalLostText;
+    [SerializeField] private GameOverScreen gameOverScreen;
 
     private int currentIntegrity;
 
@@ -57,6 +58,11 @@ public class DroneHealth : MonoBehaviour
         {
             signalLostText.gameObject.SetActive(true);
             signalLostText.text = "SIGNAL LOST";
+        }
+
+        if (gameOverScreen != null)
+        {
+            gameOverScreen.Show();
         }
 
         gameObject.SetActive(false);
