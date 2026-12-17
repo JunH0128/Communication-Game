@@ -12,15 +12,22 @@ public class jumpscareManager : MonoBehaviour
 
     [Header("Screen")]
     [SerializeField] private GameObject jumpscareScreen;
+    [SerializeField] private float screenDelay = 1f;
 
     public void BreakIn()
     {
         doorBreaking.Play();
+        StartCoroutine(JumpscareAfterDoorFlies());
+        StartCoroutine(LoadStartScreenAfterDelay());
+    }
+
+    // Fix to let the door fly off before black screen
+    private IEnumerator JumpscareAfterDoorFlies()
+    {
+        yield return new WaitForSeconds(screenDelay);
         screaming.Play();
         monster.Play();
         jumpscareScreen.SetActive(true);
-
-        StartCoroutine(LoadStartScreenAfterDelay());
     }
 
     private IEnumerator LoadStartScreenAfterDelay()

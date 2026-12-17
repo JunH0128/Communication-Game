@@ -146,6 +146,9 @@ public class DoorManager : MonoBehaviour
 
         if (fixedScrews[0] && fixedScrews[1] && fixedScrews[2])
         {
+            fixedScrews[0] = false;
+            fixedScrews[1] = false;
+            fixedScrews[2] = false;
             doorIsBreaking = false;
             doorBreakAnimator.Rebind();
             doorBreakAnimator.Update(0f);

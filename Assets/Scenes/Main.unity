@@ -2884,6 +2884,7 @@ MonoBehaviour:
   screaming: {fileID: 1380552814}
   monster: {fileID: 14661879}
   jumpscareScreen: {fileID: 255852535}
+  screenDelay: 1
 --- !u!4 &244919189
 Transform:
   m_ObjectHideFlags: 0
@@ -15822,7 +15823,7 @@ MonoBehaviour:
   screwdriver: {fileID: 506284673}
   screwdriverTip: {fileID: 142689799}
   doorFixed: {fileID: 8757042445380604350}
-  doorBreakAnimator: {fileID: 8894691112350961113}
+  doorBreakAnimator: {fileID: 258951383}
   fixingRotation: {x: 0, y: 90, z: 180}
   screwdriverSound: {fileID: 171354263}
   fixedSound: {fileID: 1228507524}
