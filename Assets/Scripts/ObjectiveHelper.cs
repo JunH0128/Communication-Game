@@ -42,13 +42,13 @@ public class ObjectiveHelper : MonoBehaviour
     {
         if (!drone.gameObject.activeInHierarchy) return "SIGNAL LOST\nThe drone was destroyed.";
         if (delivered >= scrapNeeded) return "TRANSMITTER ONLINE\nYou fixed the transmitter.";
-        if (monster.IsHeavyBanging) return "THE DOOR IS BREAKING!\nPick up the screwdriver, look at each screw and press E.";
+        if (monster.IsHeavyBanging) return "THE DOOR IS BREAKING!\nLeft click to pick up the screwdriver, look at a bolt and press E. Fix all 3 bolts.";
 
-        if (step == 0) return "Scan for scrap\nOn the panel enter • • • then Transmit.";
+        if (step == 0) return "Scan for scrap\nLeft click the panel buttons: enter • • • then Transmit. All codes are on the Drone Control board in front of you.";
         if (step == 1) return "Turn the drone\nLeft is • — —, Right is — — •. The radar arrow shows where it faces.";
         if (step == 2) return "Collect scrap\nForward is — — —. Press Transmit alone to repeat the last command. Reach an orange diamond, avoid red dots.";
         if (step == 3) return "Bring it home\nFly back into the cyan box to deposit your scrap (you carry " + drone.MaxScrap + " max).";
-        return "Repair the transmitter\nScrap delivered " + delivered + "/" + scrapNeeded + ". Scan, collect and deposit more.";
+        return "Repair the transmitter\nScrap delivered " + delivered + "/" + scrapNeeded;
     }
 
     void Show(string text)
@@ -57,5 +57,5 @@ public class ObjectiveHelper : MonoBehaviour
         shown = text;
         objectiveText.text = text;
         flashTime = Time.time;
-    }
+    }   
 }

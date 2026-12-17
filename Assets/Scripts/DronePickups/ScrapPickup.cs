@@ -6,6 +6,7 @@ public class ScrapPickup : MonoBehaviour
 {
 
     [SerializeField] private int scrapAmount = 1;
+    [SerializeField] private AudioSource pickupSound;
 
     public void OnTriggerEnter(Collider other)
     {
@@ -18,6 +19,11 @@ public class ScrapPickup : MonoBehaviour
             if (collected)
             {
                 Debug.Log("Scrap collected" );
+
+                if (pickupSound != null)
+                {
+                    pickupSound.Play();
+                }
 
                 Destroy(gameObject);
             }

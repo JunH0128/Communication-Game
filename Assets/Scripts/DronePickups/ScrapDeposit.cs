@@ -5,6 +5,7 @@ using UnityEngine;
 public class ScrapDeposit : MonoBehaviour
 {
     [SerializeField] private TransmitterRepair transmitterRepair;
+    [SerializeField] private AudioSource depositSound;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -17,6 +18,11 @@ public class ScrapDeposit : MonoBehaviour
             if (depositedScrap > 0)
             {
                 transmitterRepair.addScrap(depositedScrap);
+
+                if (depositSound != null)
+                {
+                    depositSound.Play();
+                }
 
                 Debug.Log("Deposited scrap: " + depositedScrap);
                 
