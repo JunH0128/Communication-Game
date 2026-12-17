@@ -7,7 +7,6 @@ public class DoorVisuals : MonoBehaviour
     [Header("Door Models")]
     [SerializeField] private GameObject normalDoor;
     [SerializeField] private GameObject damagedDoor;
-    [SerializeField] private GameObject brokenDoor;
 
     [Header("Particles")]
     [SerializeField] private ParticleSystem electricSparks;
@@ -20,18 +19,17 @@ public class DoorVisuals : MonoBehaviour
 
     public void StartBanging()
     {
-        normalDoor.SetActive(false);
-        damagedDoor.SetActive(true);
-        brokenDoor.SetActive(true);
+        normalDoor.SetActive(true);
+        damagedDoor.SetActive(false);
 
-        electricSparks.gameObject.SetActive(true);
-        electricSparks2.gameObject.SetActive(true);
+        electricSparks.gameObject.SetActive(false);
+        electricSparks2.gameObject.SetActive(false);
     }
 
     public void StartHeavyBanging()
     {
-        damagedDoor.SetActive(false);
-        brokenDoor.SetActive(true);
+        normalDoor.SetActive(false);
+        damagedDoor.SetActive(true);
         
         electricSparks.gameObject.SetActive(true);
         electricSparks2.gameObject.SetActive(true);
@@ -41,8 +39,13 @@ public class DoorVisuals : MonoBehaviour
     {
         normalDoor.SetActive(true);
         damagedDoor.SetActive(false);
-        brokenDoor.SetActive(false);
 
+        electricSparks.gameObject.SetActive(false);
+        electricSparks2.gameObject.SetActive(false);
+    }
+    
+    public void StopSparks()
+    {
         electricSparks.gameObject.SetActive(false);
         electricSparks2.gameObject.SetActive(false);
     }

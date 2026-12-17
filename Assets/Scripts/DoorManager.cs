@@ -6,6 +6,7 @@ public class DoorManager : MonoBehaviour
 {
     [Header("Manager References")]
     [SerializeField] private MonsterManager monsterManager;
+    [SerializeField] private DoorVisuals doorVisuals;
     [SerializeField] private jumpscareManager jumpscareManager;
     [SerializeField] private ToolInteraction toolInteraction;
 
@@ -16,7 +17,7 @@ public class DoorManager : MonoBehaviour
     [SerializeField] private GameObject screwdriver;
     [SerializeField] private Transform screwdriverTip;
     [SerializeField] private GameObject doorFixed;
-    [SerializeField] private GameObject doorBroken;
+    [SerializeField] private Animator doorBreakAnimator;
 
     [Header("Fixing")]
     [SerializeField] private Vector3 fixingRotation = new Vector3(0f, 90f, 180f);
@@ -24,6 +25,7 @@ public class DoorManager : MonoBehaviour
     private readonly bool[] fixedScrews = new bool[3];
 
     private GameObject fixingScrew;
+    private bool doorIsBreaking;
 
     [Header("Audio")]
     [SerializeField] private AudioSource screwdriverSound;
@@ -41,15 +43,6 @@ public class DoorManager : MonoBehaviour
             }
 
             return;
-        }
-
-        if (!doorBroken.activeSelf
-            && monsterManager.IsHeavyBanging
-            && monsterManager.HeavyHitCount >= 2)
-        {
-            doorBroken.SetActive(true);
-            doorFixed.SetActive(false);
-            doorBreakSound.Play();
         }
 
         if (!monsterManager.IsHeavyBanging)
@@ -153,10 +146,21 @@ public class DoorManager : MonoBehaviour
 
         if (fixedScrews[0] && fixedScrews[1] && fixedScrews[2])
         {
-            doorBroken.SetActive(false);
-            doorFixed.SetActive(true);
+            doorIsBreaking = false;
+            doorBreakAnimator.Rebind();
+            doorBreakAnimator.Update(0f);
+            doorVisuals.ResetDoor();
             monsterManager.FixDoor();
         }
     }
-}
+
+    public void PlayDoorBreakAnimation()
+    {
+        doorIsBreaking = true;
+
+        doorVisuals.StopSparks();
+        doorBreakAnimator.SetTrigger("isBroken");
+        doorBreakSound.Play();
+    }
+    }
 

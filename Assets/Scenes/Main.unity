@@ -2883,6 +2883,7 @@ MonoBehaviour:
   doorBreaking: {fileID: 586748805}
   screaming: {fileID: 1380552814}
   monster: {fileID: 14661879}
+  doorManager: {fileID: 1473748720}
   jumpscareScreen: {fileID: 255852535}
 --- !u!4 &244919189
 Transform:
@@ -3012,6 +3013,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aee9a2599981ede4ba2eb0930799fd45, type: 3}
   m_PrefabInstance: {fileID: 1744586745}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &258951383
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258951377}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d94e33e87f9faf441b57dfc06e0232be, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &285532845
 GameObject:
   m_ObjectHideFlags: 0
@@ -5746,7 +5768,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   normalDoor: {fileID: 8757042445380604350}
   damagedDoor: {fileID: 258951377}
-  brokenDoor: {fileID: 258951377}
   electricSparks: {fileID: 1943964798}
   electricSparks2: {fileID: 1426758734}
 --- !u!4 &635100240
@@ -8334,6 +8355,89 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f3fc279c4b91e74486a6ccd06f15f53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1174343166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1174343167}
+  - component: {fileID: 1174343169}
+  - component: {fileID: 1174343168}
+  m_Layer: 0
+  m_Name: Door1 (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1174343167
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174343166}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
+  m_LocalPosition: {x: 0.07, y: -0.048, z: 0.025069714}
+  m_LocalScale: {x: 0.3676202, y: 0.39179826, z: 0.35847926}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1473748719}
+  m_LocalEulerAnglesHint: {x: -90, y: 180, z: -90}
+--- !u!23 &1174343168
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174343166}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ce8bebe47a7442349ab3d95b20ab947c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1174343169
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174343166}
+  m_Mesh: {fileID: -2228417370725966487, guid: 6e29fde1933736f4bbee66b7d13a07ff, type: 3}
 --- !u!1 &1195309325
 GameObject:
   m_ObjectHideFlags: 0
@@ -15692,6 +15796,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7129599248825483547}
+  - {fileID: 1174343167}
   - {fileID: 258951380}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -15708,6 +15813,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   monsterManager: {fileID: 521152453}
+  doorVisuals: {fileID: 635100239}
   jumpscareManager: {fileID: 244919188}
   toolInteraction: {fileID: 730503840}
   screw1: {fileID: 713621392}
@@ -15716,7 +15822,7 @@ MonoBehaviour:
   screwdriver: {fileID: 506284673}
   screwdriverTip: {fileID: 142689799}
   doorFixed: {fileID: 8757042445380604350}
-  doorBroken: {fileID: 258951377}
+  doorBreakAnimator: {fileID: 258951383}
   fixingRotation: {x: 0, y: 90, z: 180}
   screwdriverSound: {fileID: 171354263}
   fixedSound: {fileID: 1228507524}
@@ -19006,7 +19112,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: aee9a2599981ede4ba2eb0930799fd45, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1155311944}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aee9a2599981ede4ba2eb0930799fd45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 258951383}
   m_SourcePrefab: {fileID: 100100000, guid: aee9a2599981ede4ba2eb0930799fd45, type: 3}
 --- !u!1 &1750049922
 GameObject:
@@ -31135,7 +31244,7 @@ Transform:
   m_GameObject: {fileID: 8757042445380604350}
   serializedVersion: 2
   m_LocalRotation: {x: -0.50000006, y: -0.49999997, z: -0.50000006, w: 0.49999997}
-  m_LocalPosition: {x: -0.011921406, y: -0.047585905, z: 0.025069714}
+  m_LocalPosition: {x: -0.011921406, y: -0.0475859, z: 0.02506971}
   m_LocalScale: {x: 0.3676202, y: 0.39179826, z: 0.35847926}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -32026,6 +32135,7 @@ GameObject:
   - component: {fileID: 7129599248825483547}
   - component: {fileID: 8894691112350961112}
   - component: {fileID: 6745302439826240789}
+  - component: {fileID: 8894691112350961113}
   m_Layer: 0
   m_Name: Door1
   m_TagString: Untagged
@@ -32041,6 +32151,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8757042445380604350}
   m_Mesh: {fileID: -2228417370725966487, guid: 6e29fde1933736f4bbee66b7d13a07ff, type: 3}
+--- !u!95 &8894691112350961113
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8757042445380604350}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e7d552745d197674eb06b7dd637d01a0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!33 &8897240366841277024
 MeshFilter:
   m_ObjectHideFlags: 0

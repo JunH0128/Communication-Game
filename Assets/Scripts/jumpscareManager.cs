@@ -8,12 +8,14 @@ public class jumpscareManager : MonoBehaviour
     [SerializeField] private AudioSource doorBreaking;
     [SerializeField] private AudioSource screaming;
     [SerializeField] private AudioSource monster;
+    [SerializeField] private DoorManager doorManager;
 
     [Header("Screen")]
     [SerializeField] private GameObject jumpscareScreen;
 
     public void BreakIn()
     {
+        doorManager.PlayDoorBreakAnimation();
         doorBreaking.Play();
         screaming.Play();
         monster.Play();
